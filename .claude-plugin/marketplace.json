@@ -1,0 +1,17 @@
+{
+  "name": "quare-mcp",
+  "description": "QUARE for Claude Code: the quare MCP server (bundled in the QUARE Mac app) and the /quare skill.",
+  "owner": {
+    "name": "QUARE",
+    "url": "https://getquare.com"
+  },
+  "plugins": [
+    {
+      "name": "quare",
+      "source": "./",
+      "description": "Annotate UI bugs inside your iOS app on a real iPhone or the Simulator, send them to this session, and review each fix installed on the device. Needs the QUARE Mac app (macOS 26+).",
+      "category": "development",
+      "tags": ["ios", "xcode", "swiftui", "mcp"]
+    }
+  ]
+}

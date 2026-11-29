@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.miguelangelxramirez/quare-mcp",
+  "title": "QUARE",
+  "description": "iPhone UI annotations for Claude Code and Codex. Embedded in the QUARE Mac app (macOS 26+).",
+  "version": "0.7.0",
+  "websiteUrl": "https://github.com/miguelangelxramirez/quare-mcp/blob/main/install.md",
+  "repository": {
+    "url": "https://github.com/miguelangelxramirez/quare-mcp",
+    "source": "github"
+  }
+}

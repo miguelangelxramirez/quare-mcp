@@ -1,0 +1,111 @@
+# Install QUARE's MCP server (instructions for an agent)
+
+You are a coding agent (Claude Code or Codex CLI) and the user asked you to install QUARE's MCP server. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
+
+QUARE is a macOS app. Its MCP server is a binary **inside** the app:
+
+```text
+/Applications/QUARE.app/Contents/Helpers/quare mcp     (stdio)
+```
+
+You do not download or install the server itself. It ships with the app.
+
+## 1. Check the Mac
+
+```sh
+sw_vers -productVersion
+```
+
+The major version must be 26 or higher. If it is lower, stop: QUARE needs macOS 26 or later.
+
+## 2. Check that QUARE is installed
+
+```sh
+test -x /Applications/QUARE.app/Contents/Helpers/quare && echo found || echo missing
+```
+
+If it prints `missing`, stop. Tell the user to get QUARE from https://getquare.com, put it in `/Applications` and open it once. Do not try to download or install the app yourself.
+
+## 3. Prefer QUARE's own setup
+
+Tell the user, in one line: QUARE connects Claude Code or Codex by itself in its setup window (the **Connect agent** step) as soon as it finds the CLI. That route also adds what these steps can't: Claude Code hooks, so an open session hears about new sends, and Codex approval for QUARE's tools.
+
+If the user still wants you to do it, continue. Do only the section for the agent you are (`claude` or `codex`), unless the user asked for both.
+
+## 4a. Claude Code
+
+Check first:
+
+```sh
+claude mcp get quare
+```
+
+- If it shows `Command: /Applications/QUARE.app/Contents/Helpers/quare` and `Args: mcp`, the server is already set up. Skip to the skill.
+- If a `quare` server exists with anything else, stop and show the user what is there. Do not remove it without their OK.
+- If it says there is no server named `quare`, add it:
+
+```sh
+claude mcp add --scope user quare -- /Applications/QUARE.app/Contents/Helpers/quare mcp
+```
+
+Skill (gives the `/quare` command):
+
+```sh
+test -e ~/.claude/skills/quare/SKILL.md && echo exists || echo absent
+```
+
+If it prints `exists`, leave the file alone. QUARE manages it. If it prints `absent`:
+
+```sh
+mkdir -p ~/.claude/skills/quare
+curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/skills/quare/SKILL.md \
+  -o ~/.claude/skills/quare/SKILL.md
+```
+
+## 4b. Codex CLI
+
+Check first:
+
+```sh
+codex mcp get quare --json
+```
+
+- If `transport.command` is `/Applications/QUARE.app/Contents/Helpers/quare` and `transport.args` is `["mcp"]`, the server is already set up. Skip to the skill.
+- If a `quare` server exists with anything else, stop and show the user what is there.
+- If it says no server named `quare` was found, add it:
+
+```sh
+codex mcp add quare -- /Applications/QUARE.app/Contents/Helpers/quare mcp
+```
+
+Skill (gives the `$quare` command):
+
+```sh
+test -e ~/.agents/skills/quare/SKILL.md && echo exists || echo absent
+```
+
+If it prints `exists`, leave the file alone. If it prints `absent`:
+
+```sh
+mkdir -p ~/.agents/skills/quare
+curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/codex/skills/quare/SKILL.md \
+  -o ~/.agents/skills/quare/SKILL.md
+```
+
+## 5. Verify
+
+Run `claude mcp get quare` or `codex mcp get quare --json` again and confirm it points at the path above. Do not start `quare mcp` by hand. Your agent starts it.
+
+## 6. Tell the user
+
+In two or three short lines:
+
+- what you added (server, skill)
+- that they need a new session, or a restart of the current one, to load it
+- that in their project's session they type `/quare` (Claude Code) or `$quare` (Codex), and that they add their app and install it on the iPhone or Simulator from QUARE on the Mac
+
+## Rules
+
+- Do not edit `~/.claude/settings.json` hooks or `~/.codex/config.toml` approvals by hand. QUARE's own setup manages those.
+- Do not touch the user's iOS project as part of this install. QUARE adds nothing to it.
+- To remove the server and skill later: `claude mcp remove quare -s user`, `codex mcp remove quare`, then delete `~/.claude/skills/quare` and `~/.agents/skills/quare`.
