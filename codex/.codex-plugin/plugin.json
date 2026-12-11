@@ -1,6 +1,6 @@
 {
   "name": "quare",
-  "version": "0.7.0",
+  "version": "1.0.0",
   "description": "Annotate UI bugs inside your iOS app on a real iPhone or the Simulator, send them to this session, and review each fix installed on the device. Needs the QUARE Mac app (macOS 26+).",
   "author": {
     "name": "QUARE",
