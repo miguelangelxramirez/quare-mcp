@@ -34,7 +34,7 @@ The loop (`quare_inbox_next` brings the WHOLE send at once):
    - “chooseApp”: ask the person which app BY ITS NAME (never ask for a bundle id) and call again with `bundle` set to that name and `from_command: true`.
    - “busy”: another open session holds the send; touch nothing (only if the person asks here, `take_over: true` with `from_command: true`).
    - “installing”: QUARE is building and installing; do not touch the project and end with a short summary.
-   - “buildFailed”: fix the compiler errors in `projectPath` (do not build) and call `quare_inbox_next` again with the same `send_id` and `build_fixed` set to its `buildFailureID`, with no other resolve.
+   - “buildFailed”: fix the compiler errors in `projectPath` (do not build) and call `quare_inbox_next` again with the same `send_id` and `build_fixed` set to its `buildFailureID`, with no other resolve. Errors listed under “files you did NOT change” are not yours: do not edit those files, tell the person which files and errors they are, and let them decide.
    - “handedOver”, “stopped” or “sendGone”: the send is no longer yours; write nothing and end with a summary.
    - Error `boundToOtherSession`: another conversation has the send; touch nothing and tell the person what the error says.
    - Error `siblingBusy`: the agent is busy with another app of the same folder; this send waits in line. Touch nothing, say so in one line, and call again with the same `send_id` when QUARE notifies you.
