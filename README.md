@@ -106,7 +106,7 @@ The server also exposes one MCP prompt, `quare`.
 
 Based on QUARE's own trust document, checked against the app's code:
 
-- QUARE makes **two** network connections: update checks against `getquare.com`, and license validation against `api.polar.sh` once you enter a license key. There's no telemetry, no analytics, no crash reporting, no account, and no QUARE server that receives your data.
+- QUARE makes three kinds of network connections: update checks and anonymous usage statistics to `getquare.com`, and license validation against `api.polar.sh` once you enter a license key. Usage statistics are on by default and can be turned off in Settings; they never include names, paths, projects, screenshots, code, annotations or your IP address (details at https://getquare.com/privacy). There's no account and no crash reporting.
 - QUARE sends your code, screenshots and annotations nowhere, AI included. Your agent (Claude Code or Codex) is the only thing that talks to a model, with your account and settings. QUARE hands it annotations locally over stdio.
 - The MCP tools write inside QUARE's folder (`~/Library/Application Support/dev.quare/`), never in your project. Your agent edits the project under its own session's permissions.
 - The annotation widget is added only to the Debug copy QUARE installs on your device. It never enters your source code or what you ship. Before saving a screenshot it masks password, one-time-code, card, email, phone and username fields, plus anything you tag `quare.redact`. That masking doesn't catch everything.
