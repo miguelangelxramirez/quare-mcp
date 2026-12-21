@@ -16,7 +16,7 @@ You do not download or install the server itself. It ships with the app.
 sw_vers -productVersion
 ```
 
-The major version must be 26 or higher. If it is lower, stop: QUARE needs macOS 26 or later.
+The version must be 15.6 or higher. If it is lower, stop: QUARE needs macOS 15.6 or later.
 
 ## 2. Check that QUARE is installed
 

@@ -14,7 +14,7 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 
 ## Requirements
 
-- macOS 26 or later, with Xcode installed and its license accepted
+- macOS 15.6 Sequoia or later on Apple silicon, with Xcode installed and its license accepted
 - [QUARE](https://getquare.com) in `/Applications`. It's distributed directly from getquare.com, not through the Mac App Store. Free for 14 days with no card.
 - Claude Code or Codex CLI
 - An iPhone on iOS 17+ (or your app's higher minimum), or a Simulator you allow on Apple silicon
