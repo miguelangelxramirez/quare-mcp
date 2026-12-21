@@ -1,6 +1,6 @@
 # Install QUARE's MCP server (instructions for an agent)
 
-You are a coding agent (Claude Code or Codex CLI) and the user asked you to install QUARE's MCP server. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
+You are a coding agent (Claude Code, Codex CLI or Antigravity CLI) and the user asked you to install QUARE's MCP server. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
 
 QUARE is a macOS app. Its MCP server is a binary **inside** the app:
 
@@ -28,9 +28,9 @@ If it prints `missing`, stop. Tell the user to get QUARE from https://getquare.c
 
 ## 3. Prefer QUARE's own setup
 
-Tell the user, in one line: QUARE connects Claude Code or Codex by itself in its setup window (the **Connect agent** step) as soon as it finds the CLI. That route also adds what these steps can't: Claude Code hooks, so an open session hears about new sends, and Codex approval for QUARE's tools.
+Tell the user, in one line: QUARE connects Claude Code, Codex or Antigravity by itself in its setup window (the **Connect agent** step) as soon as it finds the CLI. That route also adds what these steps can't: Claude Code hooks, so an open session hears about new sends, and Codex approval for QUARE's tools.
 
-If the user still wants you to do it, continue. Do only the section for the agent you are (`claude` or `codex`), unless the user asked for both.
+If the user still wants you to do it, continue. Do only the section for the agent you are (`claude`, `codex` or `agy`), unless the user asked for more.
 
 ## 4a. Claude Code
 
@@ -92,9 +92,27 @@ curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/
   -o ~/.agents/skills/quare/SKILL.md
 ```
 
+## 4c. Antigravity CLI
+
+Needs QUARE 1.0.7 or later. Check first:
+
+```sh
+agy mcp list
+```
+
+- If the `quare` row shows `/Applications/QUARE.app/Contents/Helpers/quare mcp` and is enabled, the server is already set up. Skip to the skill.
+- If a `quare` server exists with anything else, stop and show the user what is there. `agy mcp add` would overwrite it.
+- If there is no `quare` row, add it:
+
+```sh
+agy mcp add quare -- /Applications/QUARE.app/Contents/Helpers/quare mcp
+```
+
+Skill: Antigravity reads the same file as Codex, `~/.agents/skills/quare/SKILL.md`. Follow the skill steps in 4b. In Antigravity the command is `/quare`.
+
 ## 5. Verify
 
-Run `claude mcp get quare` or `codex mcp get quare --json` again and confirm it points at the path above. Do not start `quare mcp` by hand. Your agent starts it.
+Run `claude mcp get quare`, `codex mcp get quare --json` or `agy mcp list` again and confirm it points at the path above. Do not start `quare mcp` by hand. Your agent starts it.
 
 ## 6. Tell the user
 
@@ -102,10 +120,11 @@ In two or three short lines:
 
 - what you added (server, skill)
 - that they need a new session, or a restart of the current one, to load it
-- that in their project's session they type `/quare` (Claude Code) or `$quare` (Codex), and that they add their app and install it on the iPhone or Simulator from QUARE on the Mac
+- that in their project's session they type `/quare` (Claude Code, Antigravity) or `$quare` (Codex), and that they add their app and install it on the iPhone or Simulator from QUARE on the Mac
+- Antigravity only: QUARE doesn't open it. After each send they open `agy` in the project folder and type `/quare`, and Antigravity may ask before QUARE's tools run
 
 ## Rules
 
 - Do not edit `~/.claude/settings.json` hooks or `~/.codex/config.toml` approvals by hand. QUARE's own setup manages those.
 - Do not touch the user's iOS project as part of this install. QUARE adds nothing to it.
-- To remove the server and skill later: `claude mcp remove quare -s user`, `codex mcp remove quare`, then delete `~/.claude/skills/quare` and `~/.agents/skills/quare`.
+- To remove the server and skill later: `claude mcp remove quare -s user`, `codex mcp remove quare`, `agy mcp remove quare`, then delete `~/.claude/skills/quare` and `~/.agents/skills/quare`.

@@ -2,7 +2,7 @@
 name: quare
 description: "Handle the person's pending QUARE annotations. Use it when the person types /quare (optionally with an app name, e.g. /quare daylory) or asks, in any language, to handle their QUARE annotations (e.g. “Review my QUARE notes”, “Atiende mis anotaciones de QUARE”), to work on or release one of their QUARE apps (“work on Daylory”, /quare release), to see QUARE's status (/quare status, “what's pending?”), to accept, return or reopen annotations, to add an app or change QUARE's settings, or to install or reinstall an app on their iPhone or a simulator (“install it on my iPhone”, “instálamela en el simulador”). Commands after /quare, in English or their language: status, release, install, devices, accept, return, reopen, history, send, stop, archive, restore, add, settings, show, reply, skip, rename, remove, scheme, sync, doctor, connect, disconnect, conversations, retry."
 ---
-<!-- quare-skill v61 -->
+<!-- quare-skill v62 -->
 
 Handle this app's QUARE annotations, all of the send together, until the send closes. They are things the person annotated on their iPhone inside their app; they see your work in this chat and in QUARE on the Mac.
 

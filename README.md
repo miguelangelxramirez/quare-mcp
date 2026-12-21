@@ -1,12 +1,12 @@
 # QUARE MCP server and skill
 
-Annotate UI bugs **inside your iOS app**, on a real iPhone or in the Simulator, then send them to **Claude Code** or **Codex CLI**. QUARE builds and installs each fix on the device. You see the before and after there and either accept the fix or send it back to the agent.
+Annotate UI bugs **inside your iOS app**, on a real iPhone or in the Simulator, then send them to **Claude Code**, **Codex CLI** or **Antigravity CLI**. QUARE builds and installs each fix on the device. You see the before and after there and either accept the fix or send it back to the agent.
 
 ![QUARE: circle the bug on the iPhone, send it to Claude Code or Codex, compare and accept the fix](assets/quare.gif)
 
 This repo holds the agent side of [QUARE](https://getquare.com):
 
-- the `/quare` skill for Claude Code ([`skills/quare/SKILL.md`](skills/quare/SKILL.md)) and the `$quare` skill for Codex ([`codex/skills/quare/SKILL.md`](codex/skills/quare/SKILL.md)). These are the same text the app installs.
+- the `/quare` skill for Claude Code ([`skills/quare/SKILL.md`](skills/quare/SKILL.md)) and the `$quare` skill for Codex ([`codex/skills/quare/SKILL.md`](codex/skills/quare/SKILL.md)). These are the same text the app installs. Antigravity CLI reads the Codex one, as `/quare`.
 - the MCP config ([`.mcp.json`](.mcp.json)), a Claude Code plugin and marketplace ([`.claude-plugin/`](.claude-plugin)), a Codex plugin and marketplace ([`codex/`](codex), [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), and a [`server.json`](server.json) for the MCP Registry
 - [`install.md`](install.md): setup steps written for an agent to follow
 
@@ -16,7 +16,7 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 
 - macOS 15.6 Sequoia or later on Apple silicon, with Xcode installed and its license accepted
 - [QUARE](https://getquare.com) in `/Applications`. It's distributed directly from getquare.com, not through the Mac App Store. Free for 14 days with no card.
-- Claude Code or Codex CLI
+- Claude Code, Codex CLI, or Antigravity CLI (`agy`, since QUARE 1.0.7)
 - An iPhone on iOS 17+ (or your app's higher minimum), or a Simulator you allow on Apple silicon
 - An iOS app with a buildable `.xcodeproj` or `.xcworkspace`. QUARE adds no SDK or files to your project.
 
@@ -24,16 +24,18 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 
 ### One click (recommended)
 
-Open QUARE. During setup, the **Connect agent** step connects Claude Code or Codex for you as soon as it finds the CLI. It runs the same commands as the manual setup below. It also installs the skill and adds:
+Open QUARE. During setup, the **Connect agent** step connects your agent for you as soon as it finds the CLI. If you have more than one, choose it in Settings › Agent. It runs the same commands as the manual setup below. It also installs the skill and adds:
 
 - two Claude Code hooks (`SessionStart`, `Stop`), so an open session learns about a new send without you typing anything
 - auto-approval for QUARE's own tools in `~/.codex/config.toml`, so Codex doesn't ask before each call
+
+Antigravity gets the server and the skill, nothing else. It asks before QUARE's tools run until you choose to always allow them.
 
 When the app updates the skill, its copy updates too.
 
 ### Ask your agent
 
-Paste this into Claude Code or Codex:
+Paste this into Claude Code, Codex or Antigravity:
 
 ```text
 Install QUARE's MCP server following https://github.com/miguelangelxramirez/quare-mcp/blob/main/install.md
@@ -50,6 +52,12 @@ curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/
 
 # Codex CLI
 codex mcp add quare -- /Applications/QUARE.app/Contents/Helpers/quare mcp
+mkdir -p ~/.agents/skills/quare
+curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/codex/skills/quare/SKILL.md \
+  -o ~/.agents/skills/quare/SKILL.md
+
+# Antigravity CLI (same skill file as Codex)
+agy mcp add quare -- /Applications/QUARE.app/Contents/Helpers/quare mcp
 mkdir -p ~/.agents/skills/quare
 curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/codex/skills/quare/SKILL.md \
   -o ~/.agents/skills/quare/SKILL.md
@@ -75,7 +83,9 @@ The plugin bundles only the MCP server entry and the skill, without the hooks or
 
 ## Use
 
-In your project's session, type `/quare` (Claude Code) or `$quare` (Codex). You can add an app name (`/quare runa`), `status`, or `release`. You can also just say it in your own words, in any language: "review my QUARE notes", "what's pending?". Without the skill, Claude Code still has the server's prompt as `/mcp__quare__quare`.
+In your project's session, type `/quare` (Claude Code, Antigravity) or `$quare` (Codex). You can add an app name (`/quare runa`), `status`, or `release`. You can also just say it in your own words, in any language: "review my QUARE notes", "what's pending?". Without the skill, Claude Code still has the server's prompt as `/mcp__quare__quare`.
+
+QUARE opens or resumes Claude Code and Codex for you, with the model you pick in Settings › Agent (your account's by default). It doesn't do that with Antigravity yet: after each send, open `agy` in your project folder and type `/quare`. QUARE doesn't resume its conversations or notice if it stops.
 
 What the agent does:
 
@@ -97,7 +107,7 @@ The agent doesn't build, install, commit, push or switch branches. QUARE builds 
 | `quare_inbox_sync` | Syncs annotations and reply states with the iPhone (rarely needed) |
 | `quare_status` | Read-only status: what is waiting, where each app's sends go, last build/install, the iPhone |
 | `quare_app_add` | Adds an app folder to QUARE, only when you ask in that turn |
-| `quare_settings` | Changes the agent for new sends, "Reuse my conversation" or `usage_statistics` (anonymous usage statistics on/off), only when you ask in that turn |
+| `quare_settings` | Changes the agent for new sends, its `model` (Claude Code and Codex), "Reuse my conversation" or `usage_statistics` (anonymous usage statistics on/off), only when you ask in that turn |
 | `quare_doctor` | Read-only diagnosis of Xcode, the agent connection and a registered app |
 
 The server also exposes one MCP prompt, `quare`.
@@ -107,7 +117,7 @@ The server also exposes one MCP prompt, `quare`.
 Based on QUARE's own trust document, checked against the app's code:
 
 - QUARE makes **three** network connections: update checks against `getquare.com`, anonymous usage statistics to `getquare.com/api/usage`, and license validation against `api.polar.sh` once you enter a license key. The statistics are on by default and turn off in Settings › General › Privacy, from the chat (`quare_settings` `usage_statistics`) or the terminal (`quare settings usage-statistics off`): the name of a step from a closed list (first open, opened today, first send, trial started…) or a fixed error code, QUARE's version, macOS and Xcode versions, the chip, the agent chosen in QUARE, iPhone or Simulator, a random number per message and another that changes every week. Once each week is over, getquare.com keeps only the weekly and daily totals of distinct Macs and deletes the weekly number from events older than 14 days. Never your name, code, screenshots, annotations, app names, paths or IP. The "Buy" button opens getquare.com with three fixed values (that you came from the app, the week QUARE was installed and your optional "where did you hear about QUARE" answer), which the page passes to Polar so sales can be attributed to a channel; they identify no one. There's no third-party analytics, no crash reporting, no account, and no QUARE server that receives your project data.
-- QUARE sends your code, screenshots and annotations nowhere, AI included. Your agent (Claude Code or Codex) is the only thing that talks to a model, with your account and settings. QUARE hands it annotations locally over stdio.
+- QUARE sends your code, screenshots and annotations nowhere, AI included. Your agent (Claude Code, Codex or Antigravity) is the only thing that talks to a model, with your account and settings. QUARE hands it annotations locally over stdio.
 - The MCP tools write inside QUARE's folder (`~/Library/Application Support/dev.quare/`), never in your project. Your agent edits the project under its own session's permissions.
 - The annotation widget is added only to the Debug copy QUARE installs on your device. It never enters your source code or what you ship. Before saving a screenshot it masks password, one-time-code, card, email, phone and username fields, plus anything you tag `quare.redact`. That masking doesn't catch everything.
 - The iPhone and the Mac talk through Apple's `devicectl`, by cable or over your local network.
