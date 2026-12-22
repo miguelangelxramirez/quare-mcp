@@ -7,7 +7,7 @@ Annotate UI bugs **inside your iOS app**, on a real iPhone or in the Simulator, 
 This repo holds the agent side of [QUARE](https://getquare.com):
 
 - the `/quare` skill for Claude Code ([`skills/quare/SKILL.md`](skills/quare/SKILL.md)) and the `$quare` skill for Codex ([`codex/skills/quare/SKILL.md`](codex/skills/quare/SKILL.md)). These are the same text the app installs. Antigravity CLI reads the Codex one, as `/quare`.
-- the MCP config ([`.mcp.json`](.mcp.json)), a Claude Code plugin and marketplace ([`.claude-plugin/`](.claude-plugin)), a Codex plugin and marketplace ([`codex/`](codex), [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), and a [`server.json`](server.json) for the MCP Registry
+- the MCP config ([`.mcp.json`](.mcp.json)), a Claude Code plugin and marketplace ([`.claude-plugin/`](.claude-plugin)), a Codex plugin and marketplace ([`codex/`](codex), [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), an Antigravity plugin ([`antigravity/`](antigravity)), and a [`server.json`](server.json) for the MCP Registry
 - [`install.md`](install.md): setup steps written for an agent to follow
 
 The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, `/Applications/QUARE.app/Contents/Helpers/quare mcp`, and talks over stdio. Without the app, none of this does anything.
@@ -15,7 +15,7 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 ## Requirements
 
 - macOS 15.6 Sequoia or later on Apple silicon, with Xcode installed and its license accepted
-- [QUARE](https://getquare.com) in `/Applications`. It's distributed directly from getquare.com, not through the Mac App Store. Free for 14 days with no card.
+- [QUARE](https://getquare.com) in `/Applications`. It's distributed directly from getquare.com, not through the Mac App Store. It's a paid app: free for 14 days with no card, then $8 a month, or $39 the first year and $59 a year after that.
 - Claude Code, Codex CLI, or Antigravity CLI (`agy`, since QUARE 1.0.7)
 - An iPhone on iOS 17+ (or your app's higher minimum), or a Simulator you allow on Apple silicon
 - An iOS app with a buildable `.xcodeproj` or `.xcworkspace`. QUARE adds no SDK or files to your project.
@@ -29,7 +29,7 @@ Open QUARE. During setup, the **Connect agent** step connects your agent for you
 - two Claude Code hooks (`SessionStart`, `Stop`), so an open session learns about a new send without you typing anything
 - auto-approval for QUARE's own tools in `~/.codex/config.toml`, so Codex doesn't ask before each call
 
-Antigravity gets the server and the skill, nothing else. It asks before QUARE's tools run until you choose to always allow them.
+Antigravity gets the server, the skill and, when you click Connect, permission for the four tools a send needs (`quare_inbox_next`, `quare_inbox_progress`, `quare_inbox_resolve` and `quare_inbox_show`) in `~/.gemini/antigravity-cli/settings.json`. It still asks before the other QUARE tools. Disconnecting removes what QUARE added.
 
 When the app updates the skill, its copy updates too.
 
@@ -75,11 +75,15 @@ claude plugin install quare@quare-mcp
 # Codex CLI
 codex plugin marketplace add miguelangelxramirez/quare-mcp
 codex plugin add quare@quare-mcp
+
+# Antigravity CLI, from a copy of this repository
+git clone https://github.com/miguelangelxramirez/quare-mcp
+agy plugin install ./quare-mcp/antigravity
 ```
 
 You can also install just the skill with [skills](https://skills.sh): `npx skills add miguelangelxramirez/quare-mcp`. That's the `/quare` text written for Claude Code. You still need the MCP server, set up by one of the routes above.
 
-The plugin bundles only the MCP server entry and the skill, without the hooks or the Codex approvals. Inside a Claude Code plugin the skill is namespaced (`/quare:quare`). Use either the plugin or the app's own setup, not both: with both, the agent gets two `quare` servers.
+The plugin bundles only the MCP server entry and the skill, without the hooks, the Codex approvals or the Antigravity permissions. Inside a Claude Code plugin the skill is namespaced (`/quare:quare`). Use either the plugin or the app's own setup, not both: with both, the agent gets two `quare` servers.
 
 ## Use
 
@@ -94,6 +98,14 @@ What the agent does:
 3. It answers each annotation in one short sentence, which you read on the iPhone.
 
 The agent doesn't build, install, commit, push or switch branches. QUARE builds and installs once the send closes, and if the build fails because of the agent's code, the agent gets the compiler errors back. Only you accept or return a fix, on the iPhone. The agent can't, even if asked in the chat.
+
+### Examples
+
+- `/quare`: work on everything you sent from the app you're testing.
+- "What's pending in QUARE?": a short list per app, without changing anything.
+- "Install Runa in the Simulator": QUARE builds and installs that app. `Runa` is the name of your app.
+
+If something fails, `/Applications/QUARE.app/Contents/Helpers/quare doctor` checks Xcode, the agent connection and your app. It only reads. Help: [getquare.com/support](https://getquare.com/support/) or hello@getquare.com.
 
 ## MCP tools
 
