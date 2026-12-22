@@ -16,7 +16,7 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 
 - macOS 15.6 Sequoia or later on Apple silicon, with Xcode installed and its license accepted
 - [QUARE](https://getquare.com) in `/Applications`. It's distributed directly from getquare.com, not through the Mac App Store. It's a paid app: free for 14 days with no card, then $8 a month, or $39 the first year and $59 a year after that.
-- Claude Code, Codex CLI, or Antigravity CLI (`agy`, since QUARE 1.0.7)
+- Claude Code, Codex or Antigravity, through the desktop app (Claude, ChatGPT, Antigravity) or the CLI. The apps work since QUARE 1.0.10. Antigravity also needs its `agy` command, which QUARE installs with one click
 - An iPhone on iOS 17+ (or your app's higher minimum), or a Simulator you allow on Apple silicon
 - An iOS app with a buildable `.xcodeproj` or `.xcworkspace`. QUARE adds no SDK or files to your project.
 
@@ -24,7 +24,7 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 
 ### One click (recommended)
 
-Open QUARE. During setup, the **Connect agent** step connects your agent for you as soon as it finds the CLI. If you have more than one, choose it in Settings › Agent. It runs the same commands as the manual setup below. It also installs the skill and adds:
+Open QUARE. During setup, the **Connect agent** step connects your agent for you as soon as it finds the desktop app or the CLI. If you have more than one, choose it in Settings › Agent. It runs the same commands as the manual setup below. It also installs the skill and adds:
 
 - two Claude Code hooks (`SessionStart`, `Stop`), so an open session learns about a new send without you typing anything
 - auto-approval for QUARE's own tools in `~/.codex/config.toml`, so Codex doesn't ask before each call
@@ -87,9 +87,9 @@ The plugin bundles only the MCP server entry and the skill, without the hooks, t
 
 ## Use
 
-In your project's session, type `/quare` (Claude Code, Antigravity) or `$quare` (Codex). You can add an app name (`/quare runa`), `status`, or `release`. You can also just say it in your own words, in any language: "review my QUARE notes", "what's pending?". Without the skill, Claude Code still has the server's prompt as `/mcp__quare__quare`.
+In your project's session, type `/quare` (Claude Code, Antigravity) or `$quare` (Codex). If the project isn't in QUARE yet, that adds it and, in Claude Code and Codex, brings its sends to that conversation. You can add an app name (`/quare runa`), `status`, or `release`. You can also just say it in your own words, in any language: "review my QUARE notes", "what's pending?". Without the skill, Claude Code still has the server's prompt as `/mcp__quare__quare`.
 
-QUARE opens or resumes Claude Code and Codex for you, with the model you pick in Settings › Agent (your account's by default). It doesn't do that with Antigravity yet: after each send, open `agy` in your project folder and type `/quare`. QUARE doesn't resume its conversations or notice if it stops.
+When you send, QUARE starts the agent for you: Claude Code and Codex with the model you pick in Settings › Agent (your account's by default), Antigravity with your account's. With the Claude or ChatGPT app, and always with Antigravity, it runs without opening Terminal or changing the conversation you have open; you read it in QUARE. If you prefer Terminal for Claude Code or Codex, choose it in Settings › Agent.
 
 What the agent does:
 
@@ -101,7 +101,7 @@ The agent doesn't build, install, commit, push or switch branches. QUARE builds 
 
 ### Examples
 
-- `/quare`: work on everything you sent from the app you're testing.
+- `/quare`: work on everything you sent from the app you're testing, or add this project if QUARE doesn't have it yet.
 - "What's pending in QUARE?": a short list per app, without changing anything.
 - "Install Runa in the Simulator": QUARE builds and installs that app. `Runa` is the name of your app.
 

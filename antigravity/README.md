@@ -26,7 +26,7 @@ agy plugin install ./quare-mcp/antigravity
 
 1. In QUARE, add your app and install its Debug copy on the iPhone or Simulator.
 2. In your app, circle what looks wrong, write a note and send it.
-3. Open Antigravity in your project folder and type `/quare`. QUARE doesn't open Antigravity for you or resume its conversations.
+3. Open Antigravity in your project folder and type `/quare`. With the app's own setup (**Connect** in Settings › Agent), QUARE starts Antigravity by itself when you send.
 4. When every note has an answer, QUARE builds and installs the app. Accept the fix or send it back.
 
 You can also ask in your own words:

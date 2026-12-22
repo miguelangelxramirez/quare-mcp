@@ -28,7 +28,7 @@ If it prints `missing`, stop. Tell the user to get QUARE from https://getquare.c
 
 ## 3. Prefer QUARE's own setup
 
-Tell the user, in one line: QUARE connects Claude Code, Codex or Antigravity by itself in its setup window (the **Connect agent** step) as soon as it finds the CLI. That route also adds what these steps can't: Claude Code hooks, so an open session hears about new sends, and Codex approval for QUARE's tools.
+Tell the user, in one line: QUARE connects Claude Code, Codex or Antigravity by itself in its setup window (the **Connect agent** step) as soon as it finds the desktop app or the CLI. That route also adds what these steps can't: Claude Code hooks, so an open session hears about new sends, and Codex approval for QUARE's tools.
 
 If the user still wants you to do it, continue. Do only the section for the agent you are (`claude`, `codex` or `agy`), unless the user asked for more.
 
@@ -120,8 +120,8 @@ In two or three short lines:
 
 - what you added (server, skill)
 - that they need a new session, or a restart of the current one, to load it
-- that in their project's session they type `/quare` (Claude Code, Antigravity) or `$quare` (Codex), and that they add their app and install it on the iPhone or Simulator from QUARE on the Mac
-- Antigravity only: QUARE doesn't open it. After each send they open `agy` in the project folder and type `/quare`, and Antigravity may ask before QUARE's tools run
+- that in their project's session they type `/quare` (Claude Code, Antigravity) or `$quare` (Codex), which adds the project to QUARE if it isn't there yet (they can also add it in QUARE on the Mac), and that QUARE then installs the app on their iPhone or a Simulator
+- Antigravity only: QUARE starts it by itself on each send once they click **Connect** in Settings › Agent, which also allows the tools a send needs. Without that, Antigravity may stop before QUARE's tools run
 
 ## Rules
 
