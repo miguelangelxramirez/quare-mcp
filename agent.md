@@ -32,7 +32,9 @@ echo "$QUARE_SETUP"
 cat "$QUARE_SETUP"
 ```
 
-Read the script. If it does anything this file doesn't describe, stop and say so. Note the path it printed: shell variables may not survive to your next command, so write the path out below.
+Read the script. If it does anything this file doesn't describe, stop and say so. The repository is `miguelangelxramirez/quare-mcp`, with an `x` in the middle: that spelling is right. Note the path it printed: shell variables may not survive to your next command, so write the path out below.
+
+Run this check on its own, not joined to other commands, so the permission the person sees is easy to read:
 
 ```sh
 bash <path>/setup-quare.sh --dry-run --project "$PWD"
