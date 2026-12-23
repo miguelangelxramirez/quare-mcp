@@ -1,6 +1,6 @@
 # Install QUARE's MCP server (instructions for an agent)
 
-You are a coding agent (Claude Code, Codex CLI or Antigravity CLI) and the user asked you to install QUARE's MCP server. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
+You are a coding agent (Claude Code, Codex CLI or Antigravity CLI) and the user asked you to install QUARE's MCP server. If they asked you to set up QUARE for their app, or QUARE isn't on this Mac yet, use [agent.md](https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/agent.md) instead: it covers the app too and comes back here for step 4. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
 
 QUARE is a macOS app. Its MCP server is a binary **inside** the app:
 
@@ -16,7 +16,7 @@ You do not download or install the server itself. It ships with the app.
 sw_vers -productVersion
 ```
 
-The version must be 15.6 or higher. If it is lower, stop: QUARE needs macOS 15.6 or later.
+The version must be 15.6 or higher, and the Mac must have Apple silicon (`sysctl -n hw.optional.arm64` prints `1`). If not, stop and say which one is missing.
 
 ## 2. Check that QUARE is installed
 
@@ -24,7 +24,10 @@ The version must be 15.6 or higher. If it is lower, stop: QUARE needs macOS 15.6
 test -x /Applications/QUARE.app/Contents/Helpers/quare && echo found || echo missing
 ```
 
-If it prints `missing`, stop. Tell the user to get QUARE from https://getquare.com, put it in `/Applications` and open it once. Do not try to download or install the app yourself.
+If it prints `missing`, ask the user which they prefer:
+
+- you install it: follow [agent.md](https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/agent.md) from the start. It downloads QUARE from its GitHub release and verifies it, and only after their OK. Do not download it any other way.
+- they install it: they get it from https://getquare.com, put it in `/Applications` and open it once. Stop here until they have.
 
 ## 3. Prefer QUARE's own setup
 

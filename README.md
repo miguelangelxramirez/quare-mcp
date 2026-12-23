@@ -8,7 +8,8 @@ This repo holds the agent side of [QUARE](https://getquare.com):
 
 - the `/quare` skill for Claude Code ([`skills/quare/SKILL.md`](skills/quare/SKILL.md)) and the `$quare` skill for Codex ([`codex/skills/quare/SKILL.md`](codex/skills/quare/SKILL.md)). These are the same text the app installs. Antigravity CLI reads the Codex one, as `/quare`.
 - the MCP config ([`.mcp.json`](.mcp.json)), a Claude Code plugin and marketplace ([`.claude-plugin/`](.claude-plugin)), a Codex plugin and marketplace ([`codex/`](codex), [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)), an Antigravity plugin ([`antigravity/`](antigravity)), and a [`server.json`](server.json) for the MCP Registry
-- [`install.md`](install.md): setup steps written for an agent to follow
+- [`agent.md`](agent.md): the whole setup, written for an agent to follow, from checking the Mac to opening QUARE. It uses [`scripts/setup-quare.sh`](scripts/setup-quare.sh) to download and verify the app
+- [`install.md`](install.md): only the MCP server and the skill, for a Mac that already has QUARE
 
 The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, `/Applications/QUARE.app/Contents/Helpers/quare mcp`, and talks over stdio. Without the app, none of this does anything.
 
@@ -22,9 +23,21 @@ The MCP server is **not in this repo**. It's a binary inside the QUARE Mac app, 
 
 ## Install
 
-### One click (recommended)
+### Ask your agent
 
-Open QUARE. During setup, the **Connect agent** step connects your agent for you as soon as it finds the desktop app or the CLI. If you have more than one, choose it in Settings › Agent. It runs the same commands as the manual setup below. It also installs the skill and adds:
+Open Claude Code, Claude Desktop, Codex or Antigravity in your app's folder and paste this:
+
+```text
+Set up QUARE for this app: read https://getquare.com/agent and follow it.
+```
+
+It checks your Mac and your project, tells you what it's going to do and asks once. Then it downloads QUARE from this repo's [releases](https://github.com/miguelangelxramirez/quare-mcp/releases), checks the SHA-256 and the developer signature, copies it to `/Applications`, adds the MCP server and the skill, and opens QUARE. It never replaces a copy you already have, and it doesn't touch your project.
+
+You finish in QUARE's window: choose your app's folder and device, and approve one macOS permission. Your 14 days start with your first send, not with the install.
+
+### From the app
+
+[Download QUARE](https://getquare.com), drag it to Applications and open it. During setup, the **Connect agent** step connects your agent for you as soon as it finds the desktop app or the CLI. If you have more than one, choose it in Settings › Agent. It runs the same commands as the manual setup below. It also installs the skill and adds:
 
 - two Claude Code hooks (`SessionStart`, `Stop`), so an open session learns about a new send without you typing anything
 - auto-approval for QUARE's own tools in `~/.codex/config.toml`, so Codex doesn't ask before each call
@@ -33,9 +46,9 @@ Antigravity gets the server, the skill and, when you click Connect, permission f
 
 When the app updates the skill, its copy updates too.
 
-### Ask your agent
+### Only the MCP server, with your agent
 
-Paste this into Claude Code, Codex or Antigravity:
+If you already have QUARE, paste this into Claude Code, Codex or Antigravity:
 
 ```text
 Install QUARE's MCP server following https://github.com/miguelangelxramirez/quare-mcp/blob/main/install.md
