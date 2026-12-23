@@ -1,6 +1,6 @@
 # Install QUARE's MCP server (instructions for an agent)
 
-You are a coding agent (Claude Code, Codex CLI or Antigravity CLI) and the user asked you to install QUARE's MCP server. If they asked you to set up QUARE for their app, or QUARE isn't on this Mac yet, use [agent.md](https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/agent.md) instead: it covers the app too and comes back here for step 4. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
+You are a coding agent (Claude Code, Codex CLI or Antigravity CLI) and the user asked you to install QUARE's MCP server. If they asked you to set up QUARE for their app, or QUARE isn't on this Mac yet, use [agent.md](https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/agent.md) instead: it covers the app too, and QUARE's own window adds the server and the skill. Follow these steps in order. Run each check yourself. Stop and tell the user when a step says so. Do not improvise around a failed step.
 
 QUARE is a macOS app. Its MCP server is a binary **inside** the app:
 

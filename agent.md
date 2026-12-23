@@ -6,16 +6,18 @@ QUARE is a Mac app. The person opens their own app on their iPhone or in the Sim
 
 ## What you can and can't do
 
+You do, before asking, without installing or changing anything:
+
+- check the Mac and the project with a script you have verified and read
+
 You do, after one yes:
 
-- check the Mac and the project
 - download QUARE from its GitHub release, verify it and copy it to `/Applications`
-- add QUARE's MCP server and skill to the agent you are
 - open QUARE
 
 The person does:
 
-- finish the setup window in QUARE: approve one macOS permission (**Approve automatic pickup**) and any folder access macOS asks for
+- finish in QUARE's window: connect you (that is what adds QUARE's MCP server and skill to your settings), choose the app and the device, and approve one macOS permission (**Approve automatic pickup**) and any folder access macOS asks for
 - on a real iPhone: connect it, unlock it, tap **Trust** and turn on Developer Mode. A Simulator needs none of this
 - open their app, annotate and press Send. **The 14-day trial starts with that first send**, not now
 
@@ -55,10 +57,9 @@ Tell the person what you found and what you will do, in their language, and wait
 
 > This Mac and this project are ready for QUARE. With your OK I will:
 > 1. download QUARE [version] ([size] MB) from its GitHub release, check its SHA-256 and its developer signature, and copy it to /Applications
-> 2. add its MCP server and its skill to [agent], for all your projects
-> 3. open QUARE
+> 2. open QUARE, where you connect [agent] and choose your app
 >
-> I won't change your project. QUARE is a paid app: 14 days free with no card, starting with your first send, then $8 a month, or $39 the first year and $59 a year after that. What it sends and doesn't: https://getquare.com/privacy/
+> I won't change your project or your agent's settings. QUARE is a paid app: 14 days free with no card, starting with your first send, then $8 a month, or $39 the first year and $59 a year after that. What it sends and doesn't: https://getquare.com/privacy/
 >
 > Go ahead?
 
@@ -74,30 +75,24 @@ It downloads the DMG, compares its size and SHA-256 with the ones GitHub publish
 
 A file downloaded with `curl` doesn't get macOS's quarantine attribute, so macOS won't show its "downloaded from the internet" question when QUARE opens. That is why the script asks Gatekeeper itself.
 
-## 4. Connect the agent you are
-
-Follow **only your section of step 4** in [install.md](https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/install.md): 4a Claude Code, 4b Codex, 4c Antigravity. It adds the MCP server and the skill, and says what to do if there is already one. Skip its other steps.
-
-If your command (`claude`, `codex` or `agy`) isn't found, for example in a desktop app without the CLI, skip this step. QUARE connects the agent itself in its setup window.
-
-## 5. Open QUARE
+## 4. Open QUARE
 
 ```sh
 open /Applications/QUARE.app
 ```
 
-## 6. Add the project
+## 5. Add the project
 
-If you already have the tool `quare_app_add` in this session, call it now with `folder` set to the project's absolute path and `from_command: true`: the person asked for it with their yes. If it answers with a question (which app, which scheme), ask the person and call it again with their choice.
+Only if you already have the tool `quare_app_add` in this session, call it now with `folder` set to the project's absolute path and `from_command: true`: the person asked for it with their yes. If it answers with a question (which app, which scheme), ask the person and call it again with their choice.
 
-If you don't have it, which is normal right after step 4 because MCP servers load when a session starts, the person adds it. Give them the exact folder path. Don't start `quare mcp` by hand, and don't run `quare app add` yourself: QUARE refuses it from an agent.
+If you don't have it, which is normal the first time, the person adds the project in QUARE's window. Give them the exact folder path. Don't start `quare mcp` by hand, and don't run `quare app add` yourself: QUARE refuses it from an agent.
 
-## 7. Tell the person what is left
+## 6. Tell the person what is left
 
-Say what you did, then these steps, in their language. Fill in the folder. Keep **Connect agent** even if step 4 worked: it also adds what step 4 can't, such as hooks and tool approvals. Leave out **Add your app** only if step 6 added it.
+Say what you did, then these steps, in their language. Fill in the folder. Leave out **Add your app** only if step 5 added it.
 
 > QUARE is open. In its window:
-> 1. **Connect agent**: choose [agent]
+> 1. **Connect agent**: choose [agent]. It adds QUARE's MCP server and skill to your agent, for all your projects
 > 2. **Add your app**: choose [project folder]
 > 3. Choose your iPhone or a Simulator and press **Install on iPhone** or **Install on Simulator**. The first build can take a few minutes
 > 4. **Approve automatic pickup** when macOS asks
@@ -106,7 +101,7 @@ Say what you did, then these steps, in their language. Fill in the folder. Keep 
 
 Also tell them:
 
-- If they'd rather stay in the chat: open a new session in this project and type `/quare` (Claude Code, Antigravity) or `$quare` (Codex). It adds the project and offers to install it. Automatic pickup is still approved in QUARE's window.
+- If they'd rather stay in the chat: after **Connect agent**, open a new session in this project and type `/quare` (Claude Code, Antigravity) or `$quare` (Codex). It adds the project and offers to install it. Automatic pickup is still approved in QUARE's window.
 - To see it work before using their own app: **Try with a demo app** in the same window. It needs a Simulator and doesn't start the trial.
 
 Don't say the app is installed on their device, or that everything is ready, until you have seen it. In a new session you can check with `quare_status`.

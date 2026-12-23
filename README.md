@@ -31,9 +31,9 @@ Open Claude Code, Claude Desktop, Codex or Antigravity in your app's folder and 
 Set up QUARE for this app: read https://getquare.com/agent and follow it.
 ```
 
-It checks your Mac and your project, tells you what it's going to do and asks once. Then it downloads QUARE from this repo's [releases](https://github.com/miguelangelxramirez/quare-mcp/releases), checks the SHA-256 and the developer signature, copies it to `/Applications`, adds the MCP server and the skill, and opens QUARE. It never replaces a copy you already have, and it doesn't touch your project.
+It checks your Mac and your project, tells you what it's going to do and asks once. Then it downloads QUARE from this repo's [releases](https://github.com/miguelangelxramirez/quare-mcp/releases), checks the SHA-256 and the developer signature, copies it to `/Applications` and opens it. It never replaces a copy you already have, and it doesn't touch your project or your agent's settings.
 
-You finish in QUARE's window: choose your app's folder and device, and approve one macOS permission. Your 14 days start with your first send, not with the install.
+You finish in QUARE's window: connect your agent, choose your app's folder and device, and approve one macOS permission. Your 14 days start with your first send, not with the install.
 
 ### From the app
 
