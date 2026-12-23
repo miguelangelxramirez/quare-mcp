@@ -10,10 +10,11 @@ You do, before asking, without installing or changing anything:
 
 - check the Mac and the project with a script you have verified and read
 
-You do, after one yes:
+You do, only after one yes:
 
 - download QUARE from its GitHub release, verify it and copy it to `/Applications`
 - open QUARE
+- add this project to QUARE, if you already have its tools
 
 The person does:
 
@@ -63,7 +64,7 @@ Tell the person what you found and what you will do, in their language, and wait
 >
 > Go ahead?
 
-Leave out what is already done. Asking you to set up QUARE is not this yes: they haven't seen the list yet. If they say no, stop. Your client may still show its own permission prompts.
+Leave out what is already done. If QUARE is already installed, still ask: the only thing left is adding this project to it, and that needs their yes too. If you can't wait for an answer, end here with the question. Asking you to set up QUARE is not this yes: they haven't seen the list yet. If they say no, stop. Your client may still show its own permission prompts.
 
 ## 3. Install the app
 
@@ -83,7 +84,7 @@ open /Applications/QUARE.app
 
 ## 5. Add the project
 
-Only if you already have the tool `quare_app_add` in this session, call it now with `folder` set to the project's absolute path and `from_command: true`: the person asked for it with their yes. If it answers with a question (which app, which scheme), ask the person and call it again with their choice.
+Only if they said yes in step 2 and you already have the tool `quare_app_add` in this session, call it now with `folder` set to the project's absolute path and `from_command: true`: the person asked for it with their yes. If it answers with a question (which app, which scheme), ask the person and call it again with their choice.
 
 If you don't have it, which is normal the first time, the person adds the project in QUARE's window. Give them the exact folder path. Don't start `quare mcp` by hand, and don't run `quare app add` yourself: QUARE refuses it from an agent.
 
