@@ -1,6 +1,6 @@
 # Set up QUARE for this app (instructions for an agent)
 
-You are a coding agent (Claude Code or Claude Desktop, Codex, Antigravity) and the person asked you to set up QUARE for the iOS app in this folder. Read this whole file first, as plain text (`curl -fsSL <this URL>`), not a summary of it. Then follow the steps in order. When a step says stop, stop and tell the person why in one or two lines. Don't work around a failed step.
+You are a coding agent (Claude Code or Claude Desktop, Codex, Antigravity) and the person asked you to set up QUARE for the iOS app in this folder. Read this whole file first, as plain text (`curl -fsSL https://getquare.com/agent`), not a summary of it. Then follow the steps in order. When a step says stop, stop and tell the person why in one or two lines. Don't work around a failed step.
 
 QUARE is a Mac app. The person opens their own app on their iPhone or in the Simulator, circles what looks wrong and writes a note. You get all the notes, fix them in the project, and QUARE builds and installs the result on the same device, where the person accepts it or sends it back.
 
@@ -29,10 +29,11 @@ Run this from the project folder. It downloads the script to a temporary folder.
 QUARE_SETUP="$(mktemp -d)/setup-quare.sh"
 curl -fsSL https://raw.githubusercontent.com/miguelangelxramirez/quare-mcp/main/scripts/setup-quare.sh -o "$QUARE_SETUP"
 echo "$QUARE_SETUP"
+echo "deb8c0c747b3a25c7a957c0e9961f64c269b3352042a799aa8b52b4c748d70a8  $QUARE_SETUP" | shasum -a 256 -c -
 cat "$QUARE_SETUP"
 ```
 
-Read the script. If it does anything this file doesn't describe, stop and say so. The repository is `miguelangelxramirez/quare-mcp`, with an `x` in the middle: that spelling is right. Note the path it printed: shell variables may not survive to your next command, so write the path out below.
+If the checksum line doesn't end in `OK`, stop: the script isn't the one these instructions were written for. Then read it. If it does anything this file doesn't describe, stop and say so. The repository is `miguelangelxramirez/quare-mcp`, with an `x` in the middle: that spelling is right. Note the path it printed: shell variables may not survive to your next command, so write the path out below.
 
 Run this check on its own, not joined to other commands, so the permission the person sees is easy to read:
 
@@ -93,7 +94,7 @@ If you don't have it, which is normal right after step 4 because MCP servers loa
 
 ## 7. Tell the person what is left
 
-Say what you did, then these steps, in their language. Fill in the folder and leave out what is done.
+Say what you did, then these steps, in their language. Fill in the folder. Keep **Connect agent** even if step 4 worked: it also adds what step 4 can't, such as hooks and tool approvals. Leave out **Add your app** only if step 6 added it.
 
 > QUARE is open. In its window:
 > 1. **Connect agent**: choose [agent]
