@@ -89,7 +89,7 @@ The plugin bundles only the MCP server entry and the skill, without the hooks, t
 
 In your project's session, type `/quare` (Claude Code, Antigravity) or `$quare` (Codex). If the project isn't in QUARE yet, that adds it and, in Claude Code and Codex, brings its sends to that conversation. You can add an app name (`/quare runa`), `status`, or `release`. You can also just say it in your own words, in any language: "review my QUARE notes", "what's pending?". Without the skill, Claude Code still has the server's prompt as `/mcp__quare__quare`.
 
-When you send, QUARE starts the agent for you: Claude Code and Codex with the model you pick in Settings › Agent (your account's by default), Antigravity with your account's. With the Claude or ChatGPT app, and always with Antigravity, it runs without opening Terminal or changing the conversation you have open; you read it in QUARE. If you prefer Terminal for Claude Code or Codex, choose it in Settings › Agent.
+When you send, QUARE starts the agent for you: Claude Code and Codex with the model you pick in Settings › Agent (your account's by default), Antigravity with your account's. With Claude Desktop or the ChatGPT app, and always with Antigravity, it runs without opening Terminal or changing the conversation you have open; you read it in QUARE. If you prefer Terminal for Claude Code or Codex, choose it in Settings › Agent.
 
 What the agent does:
 
